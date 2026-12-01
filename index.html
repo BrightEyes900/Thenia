@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thenia – Karteikarten &amp; Übungen</title>
+<meta name="description" content="Thenia: Karteikarten, 191 Übungszettel, Notizen und Lernzettel in einer App. Klausur in die Notiz schreiben, Thenia plant den Endspurt. Ohne Konto.">
+<link rel="canonical" href="https://thenia.de/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Thenia">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://thenia.de/">
+<meta property="og:title" content="Thenia – Karteikarten &amp; Übungen">
+<meta property="og:description" content="Thenia: Karteikarten, 191 Übungszettel, Notizen und Lernzettel in einer App. Klausur in die Notiz schreiben, Thenia plant den Endspurt. Ohne Konto.">
+<meta property="og:image" content="https://thenia.de/assets/img/teilen.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Thenia: Schreib Klausur in deine Notiz. Thenia plant den Rest.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#E3E8E1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#232A26" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="./assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="./assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./assets/site.css">
+<script src="./assets/start.js" defer></script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="./"><img src="./assets/img/icon.svg" alt="" width="34" height="34">Thenia</a>
+  <nav aria-label="Seite"><a href="./#bereiche">Bereiche</a><a href="./#stift">Stift</a><a href="./#endspurt">Endspurt</a><a href="./#preise">Preise</a><a href="./support/" class="immer">Support</a></nav>
+  <a class="btn" href="./#laden">App laden</a>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="hero-copy">
+    <h1>Schreib <mark>Klausur</mark> in deine Notiz. Thenia plant <em>den Rest.</em></h1>
+    <p class="lede">Karteikarten, Übungszettel, Notizen und Lernzettel in einer App. Deine Klausur landet im Kalender, der Endspurt beginnt 48 Stunden vorher.</p>
+    <div class="cta"><a class="btn" href="#laden">App laden</a><a class="btn ghost" href="#karte">Karte ausprobieren</a></div>
+  </div>
+  <div class="desk">
+    <div class="note" aria-hidden="true"><p class="note-text" id="noteText"></p></div>
+    <div class="field"><label for="noteInput">Probier es: schreib deine nächste Klausur</label>
+      <input id="noteInput" type="text" autocomplete="off" spellcheck="false" maxlength="60" aria-describedby="noteHelp">
+      <small id="noteHelp">Zum Beispiel: Klausur Bio am 3.12.</small></div>
+    <div class="result" id="noteResult" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section id="bereiche"><div class="wrap">
+  <div class="tour-head"><h2>Fünf Bereiche, <em>ein Kasten.</em></h2><p class="lede">Kein Wechsel zwischen Karten-App, Notiz-App und Kalender. Alles, was du für eine Klausur brauchst, liegt nebeneinander.</p></div>
+  <div class="tour">
+    <div class="tabs" role="tablist" aria-label="Bereiche der App">
+      <button role="tab" aria-selected="true" data-img="decks"><b>Meine Decks</b><span>Karteikarten nach Fach, mit Fortschritt und dem, was heute dran ist.</span></button>
+      <button role="tab" aria-selected="false" data-img="uebung"><b>Übungszettel</b><span>Rechenaufgaben mit immer neuen Zahlen, dazu Formelhilfe, typische Fehler und die Lösung.</span></button>
+      <button role="tab" aria-selected="false" data-img="notizen"><b>Notizen</b><span>Mitschriften in Ordnern. Aus einer Notiz werden mit einem Tipp Karten.</span></button>
+      <button role="tab" aria-selected="false" data-img="kalender"><b>Kalender</b><span>Klausuren und Wiederholungen auf einen Blick, mit Erinnerungen Tage vorher.</span></button>
+      <button role="tab" aria-selected="false" data-img="lernzettel"><b>Lernzettel</b><span>Ein Thema auf einer Seite. Eigene Zettel und fertige von Thenia.</span></button>
+    </div>
+    <div class="phone"><img id="tourImg" src="./assets/img/decks.webp" alt="Thenia: Meine Decks" width="585" height="1266"></div>
+  </div>
+</div></section>
+
+<section class="study" id="karte"><div class="wrap">
+  <h2>Dreh eine Karte um.</h2>
+  <p class="lede">So lernst du in Thenia: Frage lesen, Antwort denken, umdrehen, ehrlich bewerten.</p>
+  <div class="stage" id="stage">
+    <div class="bar"><i><u id="barFill" style="width:0%"></u></i><span id="barText"></span></div>
+    <div class="flip" id="flip"><button class="flip-in" id="flipBtn" aria-label="Karte umdrehen">
+      <span class="face front"><small>FRAGE</small><p id="q"></p></span>
+      <span class="face back"><small>ANTWORT</small><p id="a"></p></span>
+    </button></div>
+    <button class="turn" id="turn">Umdrehen</button>
+    <div class="rate" id="rate" hidden><button data-r="again">Nochmal</button><button data-r="hard">Schwer</button><button data-r="good">Gut</button><button data-r="easy">Leicht</button></div>
+  </div>
+  <div class="done" id="done" hidden><p>Vier Karten geschafft.</p><span class="lede">In der App plant Thenia daraus, wann welche Karte wieder dran ist.</span><button class="turn" id="again" style="padding:0 22px">Noch eine Runde</button></div>
+</div></section>
+
+<section class="stift" id="stift"><div class="wrap">
+  <div class="stift-copy">
+    <p class="eyebrow">Übungszettel am Tablet</p>
+    <h2>Rechne mit dem Stift. <em>Thenia liest mit.</em></h2>
+    <p class="lede">Schreib deinen Rechenweg direkt auf den Zettel, so lang er eben wird. Thenia liest das Ergebnis deiner letzten Zeile und setzt es als Antwort ein.</p>
+    <ul class="punkte">
+      <li><b>Falsch gelesen?</b> Antippen, Zeichen verbessern. Thenia merkt sich deine Schrift.</li>
+      <li><b>Hilfe daneben:</b> Formelhilfe, typische Fehler und Lösung stehen rechts neben deiner Rechnung.</li>
+      <li><b>Bleibt bei dir:</b> Die Erkennung läuft auf deinem Gerät, deine Schrift wird nicht hochgeladen.</li>
+    </ul>
+  </div>
+  <div><div class="tablet"><img src="./assets/img/stift.webp" alt="Thenia auf dem Tablet: Rechenweg mit dem Stift, Thenia hat das Ergebnis 18x² gelesen" width="1180" height="820" loading="lazy"></div></div>
+</div></section>
+
+<section id="endspurt" style="padding-top:0">
+  <div class="wrap"><div class="sprint-head"><p class="eyebrow">Auch in der kostenlosen Version</p><h2>Die letzten 48 Stunden <em>gehören dem Endspurt.</em></h2><p class="lede">Du wählst Klausur und Decks. Thenia teilt die Zeit in Runden und zeigt dir, was sitzt und was noch wackelt.</p></div></div>
+  <div class="rail" tabindex="0" aria-label="Bilder zum Endspurt">
+    <figure><div class="phone"><img src="./assets/img/es-uebersicht.webp" alt="Endspurt: Übersicht" width="585" height="1266" loading="lazy"></div><figcaption><b>Überblick</b><span>Wie viel sitzt, wie viel wackelt.</span></figcaption></figure>
+    <figure><div class="phone"><img src="./assets/img/es-runde.webp" alt="Endspurt: Runde" width="585" height="1266" loading="lazy"></div><figcaption><b>Runden</b><span>Wusste ich oder wusste ich nicht.</span></figcaption></figure>
+    <figure><div class="phone"><img src="./assets/img/es-blick.webp" alt="Endspurt: Letzter Blick" width="585" height="1266" loading="lazy"></div><figcaption><b>Letzter Blick</b><span>Kurz vor der Klausur nur das Wichtigste.</span></figcaption></figure>
+    <figure><div class="phone"><img src="./assets/img/es-geschafft.webp" alt="Endspurt: Geschafft" width="585" height="1266" loading="lazy"></div><figcaption><b>Geschafft</b><span>Danach wird gefeiert.</span></figcaption></figure>
+  </div>
+</section>
+
+<section id="mehr" style="padding-top:0"><div class="wrap">
+  <h2>Du fängst nicht <em>bei null an.</em></h2>
+  <div class="grid">
+    <div class="cell c-decks"><span class="big">6.000+</span><h3>fertige Karteikarten</h3><p>Von Thenia erstellt und sofort lernbar, sortiert nach Fach und Stufe.</p></div>
+    <div class="cell c-zettel"><span class="big">191</span><h3>Übungszettel</h3><p>Rechenaufgaben mit immer neuen Zahlen. Jede Runde sieht anders aus.</p></div>
+    <div class="cell c-formel"><h3>Sätze werden Formeln</h3><p style="color:var(--sub)">Schreib eine Formel in Worten. Thenia setzt sie sauber.</p><img src="./assets/img/formel.webp" alt="Thenia: Formel-Eingabe" width="585" height="1266" loading="lazy"></div>
+    <div class="cell c-welt"><div class="welt">
+      <div><h3>Zehn Farbwelten</h3><p style="color:var(--sub)">Hell oder dunkel, ruhig oder kräftig. Tipp eine an.</p><div class="swatches" id="swatches" role="group" aria-label="Farbwelt wählen"></div><p id="weltName" style="font-weight:600;margin-top:10px"></p></div>
+      <div class="mini" id="mini"><div class="mini-card"><b>Bruchrechnung</b><span>24 Karten</span><i><u></u></i></div><div class="mini-btn">Weiterlernen</div></div>
+    </div></div>
+  </div>
+</div></section>
+
+<section id="preise" style="padding-top:0"><div class="wrap">
+  <div class="price-head"><h2>Kostenlos lernen. <em>Pro plant mit.</em></h2>
+    <div class="switch" role="group" aria-label="Abrechnung"><button id="pSem" aria-pressed="true">6 Monate</button><button id="pMon" aria-pressed="false">Monatlich</button></div></div>
+  <div class="plans">
+    <div class="plan"><h3>Free</h3><p class="amount">0 €</p>
+      <ul><li>Karteikarten, Übungszettel, Lernzettel und Notizen</li><li>Lernmodi Heute dran, Prüfung, Lücken und Frei üben</li><li>Klausur-Endspurt</li><li>Alle Lernzettel von Thenia und zehn Farbwelten</li><li>Eine Erinnerung je Termin</li></ul>
+      <p class="fine">Bis zu 15 Decks. Endet Pro, bleiben alle Decks und Daten erhalten.</p></div>
+    <div class="plan pro"><h3 id="pName">Pro Semester<span class="save" id="pSave">37 % günstiger</span></h3><p class="amount"><span id="pAmount">14,99 €</span><small id="pUnit">alle 6 Monate</small></p>
+      <ul><li>Alles aus Free</li><li>Beliebig viele Decks</li><li>Mehrere Erinnerungen je Termin, bis 30 Tage vorher</li><li>Lernerinnerungen zu bis zu drei Uhrzeiten</li><li>Klausur aus der Notiz in den Kalender, Endspurt gleich vorbereitet</li><li>Übungszettel für die Klausur im Endspurt</li><li>Schnellblick in Mappen, Lernzettel in eigener Schrift und Farbe, 20 Fotos auf einmal</li></ul>
+      <p class="fine" id="pFine">Verlängert sich automatisch alle 6 Monate. Kündbar in den Einstellungen deines Apple Accounts, spätestens 24 Stunden vor Ende des Zeitraums.</p></div>
+  </div>
+  <p class="fine" style="margin-top:14px;color:var(--sub);font-size:.9rem">Preise inklusive Mehrwertsteuer. Bezahlt wird über den App Store.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap faq">
+  <h2>Kurz gefragt</h2>
+  <details><summary>Für wen ist Thenia gemacht?</summary><p>Für alle, die auf Klausuren lernen: in der Schule, fürs Abitur und im Studium. Eigene Karten legst du zu jedem Fach an, fertige Decks und Übungszettel bringt Thenia mit.</p></details>
+  <details><summary>Muss ich für den Endspurt bezahlen?</summary><p>Nein. Der Klausur-Endspurt ist in der kostenlosen Version vollständig enthalten. Pro spart dir die Vorbereitung: Die Klausur kommt aus deiner Notiz in den Kalender und der Endspurt wird gleich vorbereitet.</p></details>
+  <details><summary>Wie erkennt Thenia meine Klausur?</summary><p>Du schreibst in einer Notiz das Wort Klausur und ein Datum. Mit Pro trägt Thenia den Termin auf Knopfdruck in den Kalender ein.</p></details>
+  <details><summary>Brauche ich ein Konto?</summary><p>Nein. Thenia funktioniert ohne Konto und ohne Internet. Deine Karten, Notizen und dein Lernstand liegen nur auf deinem Gerät.</p></details>
+  <details><summary>Liest Thenia meine Handschrift?</summary><p>Auf den Übungszetteln ja: Thenia liest das Ergebnis deiner letzten Zeile, also Ziffern, Rechenzeichen, Klammern, x und y. Liest es etwas falsch, tippst du das Zeichen an und verbesserst es. Die Erkennung läuft auf deinem Gerät.</p></details>
+  <details><summary>Verlängert sich Pro Semester von selbst?</summary><p>Ja, alle 6 Monate für 14,99 €, bis du kündigst. Kündigen kannst du in den Einstellungen deines Apple Accounts unter Abonnements, spätestens 24 Stunden vor Ende des Zeitraums.</p></details>
+  <p class="mehr">Noch eine Frage? Schau auf der <a href="./support/">Support-Seite</a> nach oder schreib an <a href="mailto:contact@thenia.de">contact@thenia.de</a>.</p>
+</div></section>
+
+<section class="end" id="laden"><div class="wrap">
+  <img src="./assets/img/icon.svg" alt="Thenia App-Icon" width="170" height="170" loading="lazy">
+  <div><h2>Die nächste Klausur <em>kommt sowieso.</em></h2><p class="lede" style="color:#C9D5EA">Thenia erscheint bald im App Store für iPhone und iPad.</p>
+    <div class="cta"><a class="btn" aria-disabled="true">Bald im App Store</a><a class="btn ghost" href="./support/">Support</a></div></div>
+</div></section>
+
+</main>
+<footer><div class="wrap"><span>© 2026 Thenia</span><a href="./support/">Support</a><a href="./impressum/">Impressum</a><a href="./datenschutz/">Datenschutz</a><a href="./nutzungsbedingungen/">Nutzungsbedingungen</a></div></footer>
+</body>
+</html>

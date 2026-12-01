@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#274777"/><stop offset="1" stop-color="#1F3A66"/></linearGradient><clipPath id="c"><rect x="212" y="156" width="600" height="712" rx="64"/></clipPath></defs><rect width="1024" height="1024" fill="url(#g)"/><g transform="translate(512 512) scale(0.97) translate(-512 -512)">
+<rect x="212" y="156" width="600" height="712" rx="64" fill="#7F9BD6" transform="rotate(8 512 512) translate(30 -4)"/>
+<rect x="212" y="156" width="600" height="712" rx="64" fill="#FBF8EF"/>
+<rect x="212" y="630" width="600" height="122" fill="#FFE04A" clip-path="url(#c)"/><path d="M296 290 H728 V440 H704 C700 402 680 378 640 374 H564 V660 C564 688 578 700 628 704 V730 H396 V704 C446 700 460 688 460 660 V374 H384 C344 378 324 402 320 440 H296 Z" fill="#1E2230"/></g></svg>
