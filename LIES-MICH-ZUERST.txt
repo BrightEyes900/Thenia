@@ -1,0 +1,19 @@
+THENIA – WEBSITE FASSUNG 6   (Stand 02.12.2026)
+=====================================================
+
+WAS IST WAS
+-----------
+ZUM-HOCHLADEN/                  -> DAS kommt auf GitHub. Nur den INHALT hochladen (hineingehen, Cmd+A, ziehen).
+ANLEITUNG-GitHub.md             -> Schritt für Schritt, Abschnitt "Fassung 6 hochladen".
+AENDERUNGEN-Fassung-6.md        -> Was sich gegenüber Fassung 5 geändert hat.
+vorschau-fassung-6-oben.png     -> So sieht die Startseite oben aus.
+vorschau-fassung-6-bereiche.png -> Der Kartenstapel "Fünf Bereiche".
+vorschau-beim-teilen.png        -> Bild, das beim Teilen per WhatsApp/iMessage erscheint (unverändert).
+quelle/                         -> Bauprogramm für spätere Fassungen. NICHT hochladen. Aufheben!
+
+KURZ
+----
+GitHub -> Repository Thenia -> Add file -> Upload files -> Inhalt von ZUM-HOCHLADEN hineinziehen
+-> "Website Fassung 6" -> Commit changes -> unter Actions auf den grünen Haken warten.
+
+Fassung 5 bleibt unverändert daneben liegen. Nichts überschreiben.

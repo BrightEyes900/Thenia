@@ -1,0 +1,57 @@
+/* ===== Papier und Tinte (Test) ===== */
+/* Glatter Salbei-Hintergrund (ohne Papierlinien, damit das Netzwerk besser sichtbar ist), dazu ein blasser roter Rand links. */
+html{background:var(--bg)}
+body{background:transparent!important}
+body::before{content:"";position:fixed;top:0;bottom:0;left:max(14px,4vw);width:1px;background:rgba(194,84,80,.22);pointer-events:none;z-index:0}
+main{position:relative}
+
+/* Tintenlinie: wird beim Scrollen gezogen, die Spitze zeigt, wo der Stift gerade ist. */
+.tinte{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:0;overflow:visible}
+.tinte>path{fill:none;stroke:#2B4C9B;stroke-opacity:.8;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#tinteSpitze{transition:opacity .3s}
+main>section{position:relative;z-index:1}
+
+/* Hero: rechts das Icon-Netzwerk statt der Notiz-Demo */
+.logo-netz{position:relative;width:100%;max-width:470px;aspect-ratio:1;justify-self:center}
+.netz-voll{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+@media (max-width:900px){.logo-netz{max-width:320px;margin-top:-10px}}
+
+/* Wow am Ende: Kommt die Tinte an, zieht ein gelber Textmarker-Strich unter "Klausur" und das Wort hüpft kurz. */
+.marker{position:relative;display:inline-block;z-index:0}
+.marker svg{position:absolute;left:-6%;bottom:.04em;width:112%;height:.95em;z-index:-1;overflow:visible}
+.marker svg path{fill:none;stroke:#FFE04A;stroke-width:26;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:240;transition:stroke-dashoffset .9s cubic-bezier(.3,.6,.2,1)}
+.marker.an svg path{stroke-dashoffset:0}
+.marker.an{animation:hupf .6s .75s ease-out}
+@keyframes hupf{0%,100%{transform:none}40%{transform:translateY(-6px) rotate(-1.5deg)}70%{transform:translateY(1px)}}
+.end h2 .marker{padding:0 .06em;transition:color .3s .45s}
+.end h2 .marker.an{color:#1E2230}
+
+/* Bereiche als Kartenstapel. Ohne JavaScript eine einfache Reihe. */
+.stapel{display:grid;grid-auto-flow:column;grid-auto-columns:min(280px,72vw);gap:22px;overflow-x:auto;padding:10px 4px 24px}
+.kk{position:relative;background:var(--paper);color:#22242B;border-radius:16px;padding:20px 20px 0 46px;display:flex;flex-direction:column;gap:6px;overflow:hidden;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule-blue) 31px 32px);box-shadow:0 1px 0 rgb(var(--sh)/.06),0 22px 44px rgb(var(--sh)/.16)}
+.kk::before{content:"";position:absolute;top:0;bottom:0;left:30px;width:1.5px;background:var(--rule-red);opacity:.55}
+.kk h3{margin:0;font:600 1.45rem/1.2 var(--display)}
+.kk p{margin:0 0 10px;color:#4A4F5C;font-size:1rem}
+.kk img{display:block;width:86%;margin:auto auto 0;aspect-ratio:585/900;object-fit:cover;object-position:top;border-radius:22px 22px 0 0;border:7px solid #141A26;border-bottom:0}
+/* Mit JavaScript: der Abschnitt bleibt stehen, beim Scrollen wird Karte für Karte aufgefächert. */
+.stapel-an .stapel-teil{height:calc(4 * 62vh + 100vh)}
+.stapel-an .stapel-innen{position:sticky;top:64px;height:calc(100vh - 64px);display:flex;align-items:center}
+.stapel-an .stapel-innen .wrap{width:100%;display:flex;flex-direction:column;gap:14px}
+.stapel-an .stapel{display:block;position:relative;overflow:visible;height:min(540px,calc(100vh - 290px));padding:0}
+.stapel-an .kk{position:absolute;left:50%;top:0;height:100%;width:auto;aspect-ratio:.62;transform-origin:50% 60%;will-change:transform;transition:box-shadow .3s}
+@media (max-width:600px){.stapel-an .stapel-innen{top:56px;height:calc(100vh - 56px)}.stapel-an .stapel{height:min(470px,calc(100vh - 270px))}}
+
+/* Karte des Tages */
+.kdt-datum{margin:-6px 0 4px;text-align:center;font:italic 500 1.2rem var(--display);color:var(--accent-text)}
+.kdt-morgen{margin:2px 0 0;text-align:center;color:var(--sub);font:italic 500 1.1rem var(--display)}
+
+/* Stift-Bild und Endspurt wie Blätter und Sofortbilder */
+.blatt{transform:rotate(-1.2deg)}
+.polaroids figure{background:#FFFDF6;padding:12px 12px 8px;border-radius:6px;box-shadow:0 2px 0 rgb(var(--sh)/.05),0 18px 34px rgb(var(--sh)/.15)}
+.polaroids figure:nth-child(odd){transform:rotate(-1.6deg)}.polaroids figure:nth-child(even){transform:rotate(1.4deg) translateY(10px)}
+.polaroids .phone{box-shadow:none;border-radius:28px;padding:7px}
+.polaroids .phone img{border-radius:22px}
+.polaroids figcaption b{font:italic 600 1.2rem var(--display);text-align:center;display:block}
+
+@media (prefers-reduced-motion:reduce){.marker{transition:none}}
