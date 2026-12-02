@@ -322,3 +322,9 @@ details p{color:var(--sub)}
 .end .wrap{max-width:1140px}
 .end h2 em{color:var(--panel-sub)}
 .bar i{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+
+/* ===== Fassung 6 ===== */
+/* Bilder: nicht ziehbar und nicht per langem Tippen speicherbar. Das ist nur eine Hürde, kein echter Schutz (Screenshot und Quelltext bleiben möglich). */
+img{-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}
+/* Probekarte: Antworten sind jetzt kurz und stehen so groß wie die Frage. */
+.face.back p{font-size:1.45rem}
