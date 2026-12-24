@@ -35,7 +35,7 @@ main>section{position:relative;z-index:1}
 .kk p{margin:0 0 10px;color:#4A4F5C;font-size:1rem}
 .kk img{display:block;width:86%;margin:auto auto 0;aspect-ratio:585/900;object-fit:cover;object-position:top;border-radius:22px 22px 0 0;border:7px solid #141A26;border-bottom:0}
 /* Mit JavaScript: der Abschnitt bleibt stehen, beim Scrollen wird Karte für Karte aufgefächert. */
-.stapel-an .stapel-teil{height:calc(4 * 62vh + 100vh)}
+.stapel-an .stapel-teil{height:calc(3 * 62vh + 100vh)}
 .stapel-an .stapel-innen{position:sticky;top:64px;height:calc(100vh - 64px);display:flex;align-items:center}
 .stapel-an .stapel-innen .wrap{width:100%;display:flex;flex-direction:column;gap:14px}
 .stapel-an .stapel{display:block;position:relative;overflow:visible;height:min(540px,calc(100vh - 290px));padding:0}
@@ -55,3 +55,74 @@ main>section{position:relative;z-index:1}
 .polaroids figcaption b{font:italic 600 1.2rem var(--display);text-align:center;display:block}
 
 @media (prefers-reduced-motion:reduce){.marker{transition:none}}
+
+/* Fassung 7 */
+.hinweis{margin:14px 0 0;color:var(--sub);font-size:.95rem}
+
+/* Seitenende: Die Tintenlinie richtet sich nach dem Inhalt und kann die Seite nicht mehr verlängern. */
+.tinte{height:100%}
+main{overflow:clip}
+html{overscroll-behavior-y:none}
+body::before{left:calc(max(20px,(100vw - 1140px)/2) - 12px)}
+
+/* Stift als Griff zum Scrollen */
+.stift-griff{position:absolute;left:-22px;top:-22px;width:44px;height:44px;z-index:3;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.stift-griff.zieht{cursor:grabbing}
+
+/* Karte des Tages dreht wie in der App: nach oben um die waagerechte Achse, gleiche Dauer und Kurve */
+.flip{perspective:1600px}
+.flip-in{transition:transform .55s cubic-bezier(.35,.1,.25,1)}
+.flip.turned .flip-in{transform:rotateX(180deg)}
+.face.back{transform:rotateX(180deg)}
+
+/* Oben: weniger Leerraum zwischen dem Punkte-T und den Bereichen */
+.hero{padding-bottom:clamp(16px,2.500vw,32px)}
+#bereiche{padding-top:0}
+.stapel-an .stapel-innen{align-items:flex-start;padding-top:clamp(20px,3.500vh,44px);box-sizing:border-box}
+@media (min-width:601px) and (min-height:900px){.stapel-an .stapel{height:min(760px,calc(100vh - 300px))}}
+
+/* Die App im Bild */
+.schau-kopf{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;margin-bottom:clamp(28px,4vw,48px)}
+.geraete{position:relative;max-width:1000px;margin:0 auto;padding:0 6% 5% 0}
+.ipad{background:#1E2622;padding:clamp(7px,1.300vw,15px);border-radius:clamp(16px,2.600vw,32px);box-shadow:0 2px 4px rgb(var(--sh)/.12),0 40px 80px rgb(var(--sh)/.24)}
+.ipad img{display:block;width:100%;height:auto;border-radius:clamp(10px,1.500vw,19px)}
+.geraete .phone{position:absolute;right:0;bottom:0;width:23%;min-width:104px;margin:0;padding:clamp(4px,.7vw,8px);border-radius:clamp(18px,2.800vw,34px);box-shadow:0 2px 4px rgb(var(--sh)/.16),0 26px 50px rgb(var(--sh)/.34)}
+.geraete .phone img{border-radius:clamp(14px,2.200vw,27px)}
+.fakten{list-style:none;margin:clamp(32px,5vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.fakten li{display:flex;flex-direction:column;gap:3px;padding-top:16px;border-top:1px solid rgba(36,70,110,.24)}
+.fakten svg{width:26px;height:26px;margin-bottom:6px;fill:none;stroke:#24466E;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
+.fakten b{font-weight:600}.fakten span{color:var(--sub);font-size:.95rem}
+@media (max-width:760px){.fakten{grid-template-columns:repeat(2,minmax(0,1fr))}.geraete{padding:0 4% 22% 0}.geraete .phone{width:33%}}
+
+/* Fusszeile */
+footer{position:relative;z-index:1;padding:clamp(36px,5vw,60px) 0 28px;border-top:1px solid rgba(36,70,110,.18);background:var(--bg)}
+footer .wrap{display:grid;grid-template-columns:1.600fr 1fr 1.300fr 1.200fr;gap:28px;align-items:start}
+footer nav{display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+footer nav b{color:var(--ink);font-weight:600;margin-bottom:6px}
+footer nav a{color:var(--sub);padding:5px 0;overflow-wrap:anywhere}
+.fuss-marke p{margin:10px 0 0;color:var(--sub)}
+.fuss-ende{grid-column:1/-1;margin:8px 0 0;padding-top:18px;border-top:1px solid rgba(36,70,110,.12);color:var(--sub)}
+@media (max-width:820px){footer .wrap{grid-template-columns:1fr 1fr}}
+@media (min-width:700px) and (max-width:1100px){header nav a{display:inline-flex}}
+
+/* Feinschliff */
+header nav a:not(.immer){white-space:nowrap}
+@media (min-width:700px) and (max-width:860px){header nav a:not(.immer){display:inline}}
+@media (min-width:561px) and (max-width:900px){.c-formel img{width:min(420px,100%);margin:auto auto 0;max-height:none}}
+.end img{height:auto;aspect-ratio:1}
+.hinweis{margin:-6px 0 0}
+.end h2 .marker{margin:0 .1em}
+footer .logo{color:var(--ink)}
+.rail{padding-bottom:64px;margin-bottom:-38px}
+
+/* Endspurt: gerade, gleich hohe Bilder ohne Sofortbild-Rahmen */
+.polaroids figure,.polaroids figure:nth-child(odd),.polaroids figure:nth-child(even){transform:none;background:none;padding:0;border-radius:0;box-shadow:none}
+.polaroids .phone{box-shadow:0 2px 4px rgb(var(--sh)/.12),0 22px 44px rgb(var(--sh)/.2);border-radius:34px;padding:7px}
+.polaroids .phone img{border-radius:27px}
+.polaroids figcaption{margin-top:18px}
+.polaroids figcaption b{font:600 1.15rem var(--display)}
+
+/* Offizielles App-Store-Badge von Apple: unverändert, mit Freiraum (mindestens ein Viertel der Höhe) */
+.cta-oben{gap:14px 18px;align-items:center}
+.store{display:block;line-height:0;border-radius:8px}
+.store img{display:block;height:50px;width:auto}

@@ -72,10 +72,22 @@ const ruhig=matchMedia("(prefers-reduced-motion: reduce)").matches;
 (function(){
   const main=document.getElementById("top"),svg=document.getElementById("tinte"),pfad=document.getElementById("tintePfad"),spitze=document.getElementById("tinteSpitze"),
         marker=document.getElementById("endMarker"); if(!svg) return;
-  let L=0;
-  const baue=()=>{const W=main.clientWidth,H=main.scrollHeight,mt=main.getBoundingClientRect().top+scrollY;svg.setAttribute("height",H);svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  let L=0,tab=[],oben=0;
+  // Stift und Rollweg laufen gleich: oben auf der Seite steht er oben im Bild, unten auf der Seite unten im Bild.
+  const RAND=30, weg=()=>Math.max(120,innerHeight-oben-2*RAND);
+  const laenge=y=>{if(y<=tab[0]) return 0;let a=0,b=600;if(y>=tab[600]) return L;while(b-a>1){const m=(a+b)>>1;tab[m]<=y?a=m:b=m}return L*(a+(y-tab[a])/((tab[b]-tab[a])||1))/600};
+  // Der Stift ist auch ein Griff: ziehen scrollt die Seite wie ein Rollbalken.
+  const griff=document.getElementById("stiftGriff");
+  if(griff){let y0=0,s0=0;
+    const max=()=>document.documentElement.scrollHeight-innerHeight;
+    griff.addEventListener("pointerdown",e=>{if(e.button) return;e.preventDefault();griff.setPointerCapture(e.pointerId);y0=e.clientY;s0=scrollY;griff.classList.add("zieht");zeichne()});
+    griff.addEventListener("pointermove",e=>{if(!griff.classList.contains("zieht")) return;
+      scrollTo({top:Math.max(0,Math.min(max(),s0+(e.clientY-y0)/weg()*max())),behavior:"instant"})});
+    const los=()=>{griff.classList.remove("zieht");zeichne()};
+    griff.addEventListener("pointerup",los);griff.addEventListener("pointercancel",los);griff.addEventListener("lostpointercapture",los)}
+  const baue=()=>{const W=main.clientWidth,H=main.offsetHeight,mt=main.getBoundingClientRect().top+scrollY;svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
     // Die Linie bleibt im linken Rand (neben der roten Randlinie) und schlängelt sich leicht; erst am Ende biegt sie zum Textmarker ab.
-    const wr=document.querySelector(".wrap").getBoundingClientRect(),rand=Math.max(10,wr.left),xa=rand*.3,xb=rand*.72,mtop=main.getBoundingClientRect();
+    const wr=document.querySelector(".wrap").getBoundingClientRect(),rand=Math.max(20,wr.left),xa=rand*.3,xb=rand*.72,mtop=main.getBoundingClientRect();
     const secs=[...main.querySelectorAll(":scope>section")];const pts=[];
     secs.forEach((s,i)=>{const r=s.getBoundingClientRect(),top=r.top+scrollY-mt;pts.push([i%2?xb:xa,top+30],[i%2?xa:xb,top+r.height*.6])});
     const ziel=marker.getBoundingClientRect(),panel=marker.closest(".wrap").getBoundingClientRect();
@@ -83,12 +95,13 @@ const ruhig=matchMedia("(prefers-reduced-motion: reduce)").matches;
     // weiche Kurve mit leichtem Zittern wie von Hand
     let d=`M${pts[0][0]},${pts[0][1]}`;
     for(let i=1;i<pts.length;i++){const[a0,b0]=pts[i-1],[a1,b1]=pts[i],my=(b0+b1)/2,w=Math.sin(i*1.7)*14;d+=` C${a0+w},${my} ${a1-w},${my} ${a1},${b1}`}
-    pfad.setAttribute("d",d);L=pfad.getTotalLength();pfad.style.strokeDasharray=L;zeichne()};
+    pfad.setAttribute("d",d);L=pfad.getTotalLength();tab=[];for(let i=0,m=-1e9;i<=600;i++){m=Math.max(m,pfad.getPointAtLength(L*i/600).y);tab.push(m)}oben=mt;pfad.style.strokeDasharray=L;zeichne()};
   // Die Länge der Linie folgt dem Scrollweg: oben 0, ganz unten 100 %. So kommt der Stift sicher am Ende an.
   const zeichne=()=>{if(!L) return;const max=document.documentElement.scrollHeight-innerHeight,f=ruhig?1:Math.min(1,Math.max(0,max>0?scrollY/max:1));
-    const l=f>.985?L:L*f;pfad.style.strokeDashoffset=L-l;const p=pfad.getPointAtLength(l),q=pfad.getPointAtLength(Math.max(0,l-6));
-    const w=Math.atan2(p.y-q.y,p.x-q.x)*180/Math.PI-90;spitze.setAttribute("transform",`translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) rotate(${(w*.35+20).toFixed(1)})`);
-    spitze.style.opacity=l<4?"0":"1";marker.classList.toggle("an",l>=L-1)};
+    const l=ruhig||f>.985?L:laenge(scrollY+RAND+f*weg());pfad.style.strokeDashoffset=L-l;const p=pfad.getPointAtLength(l),q=pfad.getPointAtLength(l<6?l+6:l-6),vz=l<6?-1:1;
+    const w=Math.atan2((p.y-q.y)*vz,(p.x-q.x)*vz)*180/Math.PI-90;spitze.setAttribute("transform",`translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) rotate(${(w*.35+20).toFixed(1)}) scale(${griff&&griff.classList.contains("zieht")?1.25:1})`);
+    if(griff) griff.style.transform=`translate(${p.x.toFixed(1)}px,${(p.y-20).toFixed(1)}px)`;
+    marker.classList.toggle("an",l>=L-1)};
   addEventListener("scroll",()=>requestAnimationFrame(zeichne),{passive:true});
   new ResizeObserver(()=>requestAnimationFrame(baue)).observe(main); addEventListener("load",baue); baue();
 })();
