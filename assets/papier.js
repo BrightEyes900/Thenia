@@ -10,15 +10,17 @@ const ruhig=matchMedia("(prefers-reduced-motion: reduce)").matches;
 (function(){
   const cv=document.getElementById("netz"),platz=document.getElementById("netzPlatz"),bereiche=document.getElementById("bereiche"); if(!cv||!platz) return;
   const cx=cv.getContext("2d");
-  const T_ZUG=[[296,290],[728,290],[728,440],[704,440],[640,374],[564,374],[564,660],[628,704],[628,730],[396,730],[396,704],[460,660],[460,374],[384,374],[320,440],[296,440]];
+  const T_ZUG=[[347,340],[393,360],[638,360],[684,340],[700,482],[691,483],[635,383],[576,383],[576,678],[612,690],[612,700],[418,700],[418,690],[455,678],[455,383],[395,383],[340,483],[331,482]];
   const rahmen=(x0,y0,x1,y1,r)=>{const a=[];for(const[px,py,w0]of[[x1-r,y0+r,-90],[x1-r,y1-r,0],[x0+r,y1-r,90],[x0+r,y0+r,180]])
     for(let k=0;k<=8;k++){const w=(w0+k*90/8)*Math.PI/180;a.push([px+Math.cos(w)*r,py+Math.sin(w)*r])}return a};
   const aufLinie=(zug,n,zu=true)=>{const p=zu?[...zug,zug[0]]:zug,len=[0];for(let i=1;i<p.length;i++)len.push(len[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));
     const L=len[len.length-1],a=[];let j=1;for(let k=0;k<n;k++){const d=zu?k/n*L:k/(n-1)*L;while(j<p.length-1&&len[j]<d)j++;const f=(d-len[j-1])/((len[j]-len[j-1])||1);
     a.push([p[j-1][0]+(p[j][0]-p[j-1][0])*f,p[j-1][1]+(p[j][1]-p[j-1][1])*f])}return a};
-  const N=innerWidth<700?112:156, ra=Math.round(N*.36),ka=Math.round(N*.24),st=Math.round(N*.12),tt=N-ra-ka-st,hh=Math.floor(st/2);
-  const Z=[...aufLinie(rahmen(0,0,1024,1024,229),ra),...aufLinie(rahmen(212,156,812,868,64),ka),...aufLinie([[212,630],[812,630]],hh,false),
-    ...aufLinie([[212,752],[812,752]],st-hh,false),...aufLinie(T_ZUG,tt)].map(([x,y])=>[(x-512)/512,(y-512)/512]);
+  // Wie das App-Icon: Rahmen, leicht gedrehte Karte, rote Linie, gelber Marker, T.
+  const kipp=([x,y])=>{const w=-3.5*Math.PI/180,u=x-512,v=y-508;return [512+u*Math.cos(w)-v*Math.sin(w),508+u*Math.sin(w)+v*Math.cos(w)]};
+  const N=innerWidth<700?120:168, ra=Math.round(N*.33),ka=Math.round(N*.24),rl=Math.round(N*.06),st=Math.round(N*.12),tt=N-ra-ka-rl-st,hh=Math.floor(st/2);
+  const Z=[...aufLinie(rahmen(0,0,1024,1024,229),ra),...aufLinie(rahmen(184,216,840,800,60).map(kipp),ka),...aufLinie([[244,327],[752,291]],rl,false),
+    ...aufLinie([[290,615],[750,585]],hh,false),...aufLinie([[300,706],[752,677]],st-hh,false),...aufLinie(T_ZUG,tt)].map(([x,y])=>[(x-512)/512,(y-512)/512]);
   let W=0,H=0,P=[],atem=1;
   // Verteilte Lage: über den ganzen Bildschirm gestreut, langsam treibend
   const groesse=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
@@ -44,7 +46,7 @@ const ruhig=matchMedia("(prefers-reduced-motion: reduce)").matches;
     const eM=1-weich(xs), D=Math.min(W,H)*.13*(1-eM)+S*.17*eM, la=(.2+.3*eM)*blass; cx.lineWidth=1;
     for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const d=Math.hypot(pos[i][0]-pos[j][0],pos[i][1]-pos[j][1]);
       if(d<D){cx.strokeStyle=`rgba(36,70,110,${((1-d/D)*la).toFixed(3)})`;cx.beginPath();cx.moveTo(pos[i][0],pos[i][1]);cx.lineTo(pos[j][0],pos[j][1]);cx.stroke()}}
-    for(let i=0;i<N;i++){const gelb=i>=ra+ka&&i<ra+ka+st,pa=(.6+.4*es[i])*blass;cx.fillStyle=gelb?`rgba(214,168,0,${pa})`:`rgba(36,70,110,${pa})`;
+    for(let i=0;i<N;i++){const rot=i>=ra+ka&&i<ra+ka+rl,gelb=i>=ra+ka+rl&&i<ra+ka+rl+st,pa=(.6+.4*es[i])*blass;cx.fillStyle=gelb?`rgba(214,168,0,${pa})`:rot?`rgba(214,96,84,${pa})`:`rgba(36,70,110,${pa})`;
       cx.beginPath();cx.arc(pos[i][0],pos[i][1],gelb?2.8:2.3,0,6.283);cx.fill()}};
   addEventListener("resize",groesse); groesse(); requestAnimationFrame(bild);
 })();
