@@ -126,3 +126,11 @@ footer .logo{color:var(--ink)}
 .cta-oben{gap:14px 18px;align-items:center}
 .store{display:block;line-height:0;border-radius:8px}
 .store img{display:block;height:50px;width:auto}
+
+/* Über Thenia (Startseite, unter „Kurz gefragt“) */
+.faq .ueber{margin-top:clamp(44px,6vw,64px)}
+.bericht{display:flex;flex-direction:column;gap:4px;padding:20px 22px;border-radius:18px;background:#FBF8EF;color:var(--ink);text-decoration:none;box-shadow:0 1px 2px rgb(var(--sh)/.08),0 10px 24px rgb(var(--sh)/.1)}
+.bericht + .bericht{margin-top:10px}
+.bericht span{color:var(--sub);font-size:.95rem}
+.bericht b{font:600 1.25rem/1.3 var(--display)}
+.bericht i{margin-top:6px;font-style:normal;font-weight:600;color:var(--link);text-decoration:underline;text-underline-offset:3px}
